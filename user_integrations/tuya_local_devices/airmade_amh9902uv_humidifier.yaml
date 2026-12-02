@@ -1,0 +1,120 @@
+name: Humidifier
+products:
+  - id: tlgn5c4jta3jtmc3
+    manufacturer: Airmade
+    model: AMH-9902UV
+# v2 (2026-11-29, queue-261129-159): tuya-local's own translation keys where it has one (timer, uv_sterilization,
+# sleep, auto_dry, child_lock), the mist level as a fan beside the humidifier (as 22 of tuya-local's 35 humidifier
+# configs do), the UV lamp a switch (all 74 tuya-local configs with UV make it switch uv_sterilization, none a light),
+# the heating renamed "Warm mist" (the name 6 tuya-local humidifiers use). Turbo has no key and keeps its name.
+entities:
+  - entity: humidifier
+    class: humidifier
+    dps:
+      - id: 1
+        type: boolean
+        name: switch
+      - id: 101
+        type: boolean
+        name: mode
+        mapping:
+          - dps_val: true
+            value: auto
+          - dps_val: false
+            value: normal
+      - id: 13
+        type: integer
+        name: humidity
+        range:
+          min: 30
+          max: 95
+        mapping:
+          - step: 5
+      - id: 14
+        type: integer
+        name: current_humidity
+  - entity: sensor
+    class: humidity
+    dps:
+      - id: 14
+        type: integer
+        name: sensor
+        unit: "%"
+        class: measurement
+  - entity: fan
+    name: Spray level
+    icon: "mdi:spray"
+    dps:
+      - id: 23
+        type: string
+        name: speed
+        mapping:
+          - dps_val: level_1
+            value: 33
+          - dps_val: level_2
+            value: 67
+          - dps_val: level_3
+            value: 100
+  - entity: select
+    translation_key: timer
+    category: config
+    dps:
+      - id: 19
+        type: string
+        name: option
+        mapping:
+          - dps_val: cancel
+            value: cancel
+          - dps_val: 5h
+            value: 5h
+          - dps_val: 10h
+            value: 10h
+  - entity: switch
+    translation_key: uv_sterilization
+    category: config
+    dps:
+      - id: 16
+        type: boolean
+        name: switch
+  - entity: lock
+    translation_key: child_lock
+    category: config
+    dps:
+      - id: 29
+        type: boolean
+        name: lock
+  - entity: switch
+    name: Warm mist
+    icon: "mdi:heat-wave"
+    category: config
+    dps:
+      - id: 103
+        type: boolean
+        name: switch
+  - entity: switch
+    name: Turbo
+    icon: "mdi:rocket-launch"
+    category: config
+    dps:
+      - id: 104
+        type: boolean
+        name: switch
+  - entity: switch
+    translation_key: auto_dry
+    category: config
+    dps:
+      - id: 102
+        type: boolean
+        name: switch
+  - entity: switch
+    translation_key: sleep
+    category: config
+    dps:
+      - id: 108
+        type: string
+        name: switch
+        mapping:
+          - dps_val: "on"
+            value: true
+          - dps_val: "off"
+            value: false
