@@ -1,5 +1,5 @@
 name: SmartIR files
-version: "1.18.1-3"
+version: "1.18.1-4"
 slug: smartir_files
 description: Copies the SmartIR custom integration (1.18.1) and its device code files into Home Assistant's custom_components folder, writes the home server's infrared devices to packages/homeby_ir.yaml, then stops.
 url: https://github.com/smartHomeHub/SmartIR
