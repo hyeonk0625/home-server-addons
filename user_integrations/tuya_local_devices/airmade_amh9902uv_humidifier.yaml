@@ -25,8 +25,11 @@ entities:
       - id: 13
         type: integer
         name: humidity
+        # min 45, not the DP's 30: the device takes 40 for a moment and puts 45 back within 10 ~ 20 s (HA record
+        # 2026-12-03 · 12-04), and every 40 the app sent stayed 45 (ha-gate command record, GATE-261208-01). Every
+        # step from 45 to 95 was taken. HA offers this range to the app slider and ha-gate checks commands with it.
         range:
-          min: 30
+          min: 45
           max: 95
         mapping:
           - step: 5
