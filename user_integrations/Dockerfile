@@ -42,7 +42,7 @@ RUN echo "${LOGIN_RELAY_SOURCE}" > /opt/integrations/login_relay/.installed_by_a
 
 # Our device files for Tuya Local (models the upstream list lacks), copied into its devices folder so a Tuya Local bump keeps
 # them. The marker carries both the upstream commit and the home server commit the files came from, so changing either reinstalls.
-ARG TUYA_LOCAL_DEVICES_SOURCE=daa54800b4
+ARG TUYA_LOCAL_DEVICES_SOURCE=eb69f00997
 COPY tuya_local_devices/ /opt/integrations/tuya_local/devices/
 RUN echo "${TUYA_LOCAL_COMMIT}+devices-${TUYA_LOCAL_DEVICES_SOURCE}" > /opt/integrations/tuya_local/.installed_by_addon
 
