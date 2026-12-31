@@ -4,7 +4,7 @@ products:
     manufacturer: Airmade
     model: AMH-9902UV
 # v2 (2026-11-29, queue-261129-159): tuya-local's own translation keys where it has one (timer, uv_sterilization,
-# sleep, auto_dry, child_lock), the mist level as a fan beside the humidifier (as 22 of tuya-local's 35 humidifier
+# sleep, child_lock), the mist level as a fan beside the humidifier (as 22 of tuya-local's 35 humidifier
 # configs do), the UV lamp a switch (all 74 tuya-local configs with UV make it switch uv_sterilization, none a light),
 # the heating renamed "Warm mist" (the name 6 tuya-local humidifiers use). Turbo has no key and keeps its name.
 entities:
@@ -36,6 +36,11 @@ entities:
       - id: 14
         type: integer
         name: current_humidity
+      # Not a switch (user decision-261229-06 1): the device did not take a change of it (2026-11-29) and nothing says
+      # what it is. An attribute of the humidifier, as tuya-local names one it does not know.
+      - id: 102
+        type: boolean
+        name: unknown_102
   - entity: sensor
     class: humidity
     dps:
@@ -100,13 +105,6 @@ entities:
     category: config
     dps:
       - id: 104
-        type: boolean
-        name: switch
-  - entity: switch
-    translation_key: auto_dry
-    category: config
-    dps:
-      - id: 102
         type: boolean
         name: switch
   - entity: switch
